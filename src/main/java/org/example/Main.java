@@ -8,10 +8,23 @@ public class Main {
 
         String[] quotes = {"Love is an open door", "Jesus wept", "Tis but only a flesh wound"};
 
-        System.out.println("Pick a number 1-3");
-        int index = scanner.nextInt();
-        index--;
-        System.out.println(quotes[index]);
+        String yn = "Yes";
 
+        while(true) {
+            int index;
+            try {
+                System.out.println("Pick a number between 1-3");
+                index = Integer.parseInt(scanner.nextLine());
+                index--;
+                System.out.println(quotes[index]);
+            } catch(Exception e) {
+                System.out.println("Please select a number between 1-3 " + e);
+            }
+            System.out.println("Would you like another quote? (yes or no)");
+            yn = scanner.nextLine();
+            if (yn.trim().equalsIgnoreCase("no")) {
+                break;
+            } else continue;
+        }
     }
 }
