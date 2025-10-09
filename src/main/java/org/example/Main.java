@@ -18,7 +18,7 @@ public class Main {
                 index--;
                 System.out.println(quotes[index]);
             } catch(Exception e) {
-                System.out.println("Please select a number between 1-3 " + e);
+                System.out.printf("Please select a number between 1-%d :" + e, quotes.length);
             }
             System.out.println("Would you like another quote? (yes or no)");
             yn = scanner.nextLine();
